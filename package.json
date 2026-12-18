@@ -1,0 +1,20 @@
+{
+  "name": "aii-shipgate-forge",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Aii ShipGate: Fail-Closed Release Gate, Context Verifier & Rovo/MCP Agent for Software Teams (Codegeist 2026)",
+  "main": "src/index.js",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/gateEngine.test.mjs",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^6.1.1",
+    "@forge/bridge": "^5.4.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/react": "^11.4.0",
+    "@forge/resolver": "^1.7.0",
+    "react": "^18.2.0"
+  }
+}

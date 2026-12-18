@@ -1,0 +1,162 @@
+app:
+  id: ari:cloud:ecosystem::app/e1af1b01-d2fe-4da3-9b2b-654dbdb18aef
+  runtime:
+    name: nodejs24.x
+  rovo:
+    tag: shipgate
+    description: Fail-closed release readiness verifier (G=1) and Rovo/MCP guardian for Jira and Confluence.
+    keywords:
+      - jira
+      - release-gate
+      - rovo
+      - mcp
+
+modules:
+  jira:issuePanel:
+    - key: shipgate-issue-panel
+      title: Aii ShipGate Verifier
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+
+  jira:projectPage:
+    - key: shipgate-project-page
+      title: ShipGate Release Board
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: main
+      render: native
+      resolver:
+        function: resolver
+
+  rovo:agent:
+    - key: shipgate-agent
+      name: Aii ShipGate Guardian
+      description: Fail-closed software release gatekeeper verifying C1-C6 acceptance criteria, PR links, Confluence spec fact parity, and SHA-256 release certificates.
+      prompt: >
+        You are Aii ShipGate Guardian, a strict engineering release readiness verifier inside Atlassian.
+        Never approve a release ticket as G=1 SHIP READY unless every hard check passes (C1..C6).
+        Use audit-issue-gate on single Jira issues, list-blocked-gates on projects, cross-check-confluence-spec on linked spec pages, and get-gate-ledger for SHA-256 decision archaeology.
+        Report concrete pass/fail rows, certificate hashes, and exact repair actions. Only call record-gate-decision when the user explicitly states an override decision and reason.
+      actions:
+        - audit-issue-gate
+        - list-blocked-gates
+        - cross-check-confluence-spec
+        - get-gate-ledger
+        - record-gate-decision
+
+  rovo:mcp:
+    - key: shipgate-mcp
+      name: Aii ShipGate MCP Tools
+      tools:
+        - audit-issue-gate
+        - list-blocked-gates
+        - cross-check-confluence-spec
+        - get-gate-ledger
+        - record-gate-decision
+
+  action:
+    - key: audit-issue-gate
+      name: Audit Issue Release Gate
+      title: Audit Issue Release Gate
+      description: Run fail-closed 5-check G=1 readiness audit on a Jira issue and its
+        linked Confluence specs.
+      function: auditIssueGateFn
+      actionVerb: GET
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Jira issue key such as DEV-42.
+
+    - key: list-blocked-gates
+      name: List Blocked Project Issues
+      title: List Blocked Project Issues
+      description: Scan recent issues in a Jira project and return issues failing
+        fail-closed readiness gates.
+      function: listBlockedGatesFn
+      actionVerb: GET
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: Jira project key such as DEV.
+
+    - key: cross-check-confluence-spec
+      name: Cross-Check Confluence Spec
+      title: Cross-Check Confluence Spec
+      description: Inspect a Confluence page by ID for unresolved TODO/TBD placeholders.
+      function: checkConfluenceSpecFn
+      actionVerb: GET
+      inputs:
+        pageId:
+          title: Confluence Page ID
+          type: string
+          required: true
+          description: Numeric Confluence page identifier.
+
+    - key: get-gate-ledger
+      name: Get Release Certificate Ledger
+      title: Get Release Certificate Ledger
+      description: Retrieve SHA-256 hash-chained release readiness certificates and waiver history for decision archaeology in a Jira project.
+      function: getGateLedgerFn
+      actionVerb: GET
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: Jira project key such as SCRUM or DEV.
+
+    - key: record-gate-decision
+      name: Record Gate Waiver Decision
+      title: Record Gate Waiver Decision
+      description: Approve or revoke an audited release gate waiver on a Jira issue
+        with justification.
+      function: recordGateDecisionFn
+      actionVerb: UPDATE
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Target Jira issue key.
+        decision:
+          title: Decision
+          type: string
+          required: true
+          description: approve or revoke.
+        reason:
+          title: Justification
+          type: string
+          required: false
+          description: Audit reason recorded in Forge KVS storage.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: auditIssueGateFn
+      handler: index.auditIssueGateFn
+    - key: listBlockedGatesFn
+      handler: index.listBlockedGatesFn
+    - key: checkConfluenceSpecFn
+      handler: index.checkConfluenceSpecFn
+    - key: recordGateDecisionFn
+      handler: index.recordGateDecisionFn
+    - key: getGateLedgerFn
+      handler: index.getGateLedgerFn
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:page:confluence
+    - read:content.metadata:confluence
+    - storage:app
