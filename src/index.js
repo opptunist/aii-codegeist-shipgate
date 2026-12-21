@@ -1,12 +1,19 @@
-import api, { route } from "@forge/api";
+import { asApp, route } from "@forge/api";
 import { kvs } from "@forge/kvs";
-import Resolver from "@forge/resolver";
+import * as ResolverPkg from "@forge/resolver";
 import {
   aggregateProjectMetrics,
   evaluateIssueGate,
   extractAdfText,
   extractConfluencePageIds,
 } from "./gateEngine.js";
+
+const Resolver =
+  typeof ResolverPkg.default === "function"
+    ? ResolverPkg.default
+    : typeof ResolverPkg.default?.default === "function"
+      ? ResolverPkg.default.default
+      : ResolverPkg;
 
 const resolver = new Resolver();
 
@@ -28,7 +35,7 @@ function normalizeProjectKey(rawKey) {
 
 async function fetchRemoteLinks(issueKey) {
   try {
-    const rlResp = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}/remotelink`);
+    const rlResp = await asApp().requestJira(route`/rest/api/3/issue/${issueKey}/remotelink`);
     return rlResp.ok ? await rlResp.json() : [];
   } catch {
     return [];
@@ -39,7 +46,7 @@ async function fetchConfluencePages(pageIds) {
   const pages = [];
   for (const id of pageIds.slice(0, 4)) {
     try {
-      const resp = await api.asApp().requestConfluence(route`/wiki/api/v2/pages/${id}?body-format=storage`);
+      const resp = await asApp().requestConfluence(route`/wiki/api/v2/pages/${id}?body-format=storage`);
       if (!resp.ok) continue;
       const data = await resp.json();
       const rawBody = String(data?.body?.storage?.value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -89,8 +96,7 @@ async function evaluateFullIssuePayload(issue) {
 
 async function runAuditForIssue(issueKey) {
   const safeKey = normalizeIssueKey(issueKey);
-  const issueResp = await api
-    .asApp()
+  const issueResp = await asApp()
     .requestJira(route`/rest/api/3/issue/${safeKey}?fields=summary,description,status,priority,assignee,issuelinks,subtasks,project`);
   if (!issueResp.ok) {
     throw new Error(`Jira API returned ${issueResp.status} for ${safeKey}`);
@@ -129,8 +135,7 @@ resolver.define("auditCurrentIssue", async ({ payload, context }) => {
 resolver.define("listProjectGates", async ({ payload, context }) => {
   const projectKey = normalizeProjectKey(payload?.projectKey || context?.extension?.project?.key);
   const jql = `project = "${projectKey}" ORDER BY updated DESC`;
-  const searchResp = await api
-    .asApp()
+  const searchResp = await asApp()
     .requestJira(route`/rest/api/3/search/jql?jql=${jql}&maxResults=12&fields=summary,description,status,priority,assignee,issuelinks,subtasks,project`);
   if (!searchResp.ok) {
     const cached = (await kvs.get(`project-audits:${projectKey}`)) || [];
@@ -178,7 +183,7 @@ resolver.define("postGateComment", async ({ payload, context }) => {
     `Aii ShipGate Verification: GATE ${report.gate} (${report.readinessScore}% | ${report.passedCount}/${report.totalChecks} checks | Cert #${report.certificateHash})`,
     ...report.checks.map((c) => `- [${c.status}] ${c.id} ${c.title}: ${c.detail}`),
   ];
-  const resp = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}/comment`, {
+  const resp = await asApp().requestJira(route`/rest/api/3/issue/${issueKey}/comment`, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -203,8 +208,7 @@ export async function auditIssueGateFn(payload) {
 export async function listBlockedGatesFn(payload) {
   const projectKey = normalizeProjectKey(payload?.projectKey || payload?.context?.jira?.projectKey || "SCRUM");
   const jql = `project = "${projectKey}" ORDER BY updated DESC`;
-  const resp = await api
-    .asApp()
+  const resp = await asApp()
     .requestJira(route`/rest/api/3/search/jql?jql=${jql}&maxResults=12&fields=summary,description,status,priority,assignee,issuelinks,subtasks,project`);
   if (!resp.ok) return { projectKey, blocked: [], error: `Jira API ${resp.status}` };
   const data = await resp.json();

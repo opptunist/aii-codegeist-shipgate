@@ -3,7 +3,7 @@
  * Runs 100% serverless on Atlassian Forge nodejs24.x (Runs on Atlassian eligible).
  */
 
-import crypto from "node:crypto";
+import { createHash } from "node:crypto";
 
 const DONE_STATUS_CAT = new Set(["done", "closed", "resolved", "complete", "completed"]);
 const PLACEHOLDER_RE = /\b(tbd|todo|placeholder|fixme|fill later|lorem ipsum)\b/i;
@@ -129,7 +129,7 @@ export function computeCertificateHash(payload, prevHash = "GENESIS") {
     waiverActive: Boolean(payload.waiverActive),
     prevHash: prevHash || "GENESIS",
   });
-  return crypto.createHash("sha256").update(canonical).digest("hex").slice(0, 16);
+  return createHash("sha256").update(canonical).digest("hex").slice(0, 16);
 }
 
 /**
