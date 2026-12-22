@@ -7,7 +7,7 @@
 
 ---
 
-## Architecture (`v2.2` — 100% Serverless Forge + `@forge/kvs`)
+## Architecture (`v2.3.0` — 100% Serverless Forge + `@forge/kvs`)
 
 `Aii ShipGate` enforces a fail-closed **`G = 1` vs `G = 0`** software release gate inside Jira & Confluence with zero external servers, zero egress, and tamper-evident SHA-256 certificates:
 
@@ -36,3 +36,27 @@ forge.cmd deploy -e production --non-interactive
 forge.cmd install -e production -s opptunist.atlassian.net -p jira --confirm-scopes --non-interactive
 forge.cmd install -e production -s opptunist.atlassian.net -p confluence --confirm-scopes --non-interactive
 ```
+
+**Test run (2026-12-22, node v26.15.1):** `node --test test/gateEngine.test.mjs` → **6/6 pass, 0 fail**.
+
+## Install for judges
+
+- **App ID** `ari:cloud:ecosystem::app/e1af1b01-d2fe-4da3-9b2b-654dbdb18aef` · runtime `nodejs24.x` · scopes: `read:jira-work`, `write:jira-work`, `read:page:confluence`, `read:content.metadata:confluence`, `storage:app` (no `manage:jira-project`).
+- **Install link:** Forge sharing link (developer console → *Distribution* → *Sharing with anyone*) for the Production environment — installs on any Jira + Confluence Cloud site.
+- **Or deploy your own copy** on a free Atlassian Cloud developer site (`https://go.atlassian.com/cloud-dev`):
+
+```bash
+npm install
+export FORGE_EMAIL='you@example.com'
+export FORGE_API_TOKEN='<token from id.atlassian.com/manage-profile/security/api-tokens>'
+npx forge login
+npx forge register        # prints a new app id — replace manifest.yml app.id
+npx forge lint
+npx forge deploy -e production
+npx forge install -e production -s <your-site>.atlassian.net -p jira --confirm-scopes
+npx forge install -e production -s <your-site>.atlassian.net -p confluence --confirm-scopes
+```
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
