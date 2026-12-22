@@ -1,5 +1,10 @@
 # Aii ShipGate — Fail-Closed Release Gate, Fact-Parity Verifier & Rovo/MCP Agent (Codegeist 2026)
 
+## Install for judges (Forge installation link)
+
+**Install Aii ShipGate on your Jira/Confluence site:** https://developer.atlassian.com/console/install/e1af1b01-d2fe-4da3-9b2b-654dbdb18aef?signature=AYABeJM%2FpWZoM0xc0h4%2Fk6chon0AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB80jOFe4UKMPQxElU1tY1TAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLS3Z4YUylKlipk0yAIBEIA7R1xpy5diUqmtKveE%2FwTwVIbqO%2F84TvYs1PeweC9YAoKvPCAVAI%2FLNOXFlJIp7dughlPitKyGnnAq8SEAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGrAmLB099d4wBHmL%2FHWf%2BKAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM6t4g8n0PnvTCePqiAgEQgDseYFyXm48Kh%2BJZGJ8AXxEFkq2Q5ufyp%2BWHbvMviGsMfepNfLR3F8%2BORy%2B7I5XTCOSwfyVaZ8crp4C2wAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWnuHWo25s54ADjBSQxlJTMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwuSIm%2BByHqwSrF8o0CARCAO3%2B4wqbXahs39%2FkhdsIRTNRLaNflNJuLIo%2BR%2BITEf%2FveaFSj4bBNNYbXnzOoVlSPW1FdlIy2XlrJubkcAgAAAAAMAAAQAAAAAAAAAAAAAAAAAMbM4XK6DA9fF0CRf6nq9bP%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJ4qJ40pnQoL0e1jgMIlGWvMwKdjYoR%2FcmEtZy9fBGilTWXUc%2FiNr1O0GYnLEyJm7zFfxcCcWH5xhFI%2BYj7OiQp%2BSo%3D&product=confluence&product=jira
+
+
 **Primary Category:** Apps for Software Teams (`$15,000` First Place)  
 **Bonus Prize:** `Best App with Atlassian MCP` (`rovo:mcp` + `SKILL.md`) / `Best Agents` (`Aii ShipGate Guardian`) · **`Runs on Atlassian` Eligible (`nodejs24.x` serverless)**  
 **App ID:** `ari:cloud:ecosystem::app/e1af1b01-d2fe-4da3-9b2b-654dbdb18aef`  
